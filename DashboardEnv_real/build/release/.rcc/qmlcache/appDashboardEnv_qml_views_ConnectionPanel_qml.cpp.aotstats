@@ -8,7 +8,7 @@
                         {
                             "codegenResult": 0,
                             "column": 24,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 8000,
                             "functionName": "fill",
                             "line": 13,
                             "message": ""
@@ -16,7 +16,7 @@
                         {
                             "codegenResult": 0,
                             "column": 26,
-                            "durationMicroseconds": 6000,
+                            "durationMicroseconds": 3000,
                             "functionName": "margins",
                             "line": 14,
                             "message": ""
@@ -191,10 +191,18 @@
                         },
                         {
                             "codegenResult": 2,
+                            "column": 30,
+                            "durationMicroseconds": 0,
+                            "functionName": "enabled",
+                            "line": 102,
+                            "message": "Could not find property \"enabled\"."
+                        },
+                        {
+                            "codegenResult": 2,
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onActivated",
-                            "line": 100,
+                            "line": 103,
                             "message": "Could not find signal \"activated\"."
                         },
                         {
@@ -202,7 +210,7 @@
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onActivated",
-                            "line": 100,
+                            "line": 103,
                             "message": "Could not find signal \"activated\"."
                         },
                         {
@@ -210,7 +218,7 @@
                             "column": 39,
                             "durationMicroseconds": 0,
                             "functionName": "onPressedChanged",
-                            "line": 101,
+                            "line": 104,
                             "message": "Could not find signal \"pressedChanged\"."
                         },
                         {
@@ -218,7 +226,7 @@
                             "column": 31,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 111,
+                            "line": 114,
                             "message": ""
                         },
                         {
@@ -226,7 +234,7 @@
                             "column": 77,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 114,
+                            "line": 117,
                             "message": ""
                         },
                         {
@@ -234,7 +242,7 @@
                             "column": 109,
                             "durationMicroseconds": 0,
                             "functionName": "weight",
-                            "line": 114,
+                            "line": 117,
                             "message": ""
                         },
                         {
@@ -242,7 +250,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "model",
-                            "line": 118,
+                            "line": 121,
                             "message": "Could not find property \"model\"."
                         },
                         {
@@ -250,15 +258,23 @@
                             "column": 35,
                             "durationMicroseconds": 0,
                             "functionName": "currentIndex",
-                            "line": 119,
+                            "line": 122,
                             "message": "Could not find property \"currentIndex\"."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 30,
+                            "durationMicroseconds": 0,
+                            "functionName": "enabled",
+                            "line": 123,
+                            "message": "Could not find property \"enabled\"."
                         },
                         {
                             "codegenResult": 2,
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onActivated",
-                            "line": 120,
+                            "line": 124,
                             "message": "Could not find signal \"activated\"."
                         },
                         {
@@ -266,7 +282,7 @@
                             "column": 34,
                             "durationMicroseconds": 0,
                             "functionName": "onActivated",
-                            "line": 120,
+                            "line": 124,
                             "message": "Could not find signal \"activated\"."
                         },
                         {
@@ -274,7 +290,7 @@
                             "column": 31,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 130,
+                            "line": 134,
                             "message": ""
                         },
                         {
@@ -282,7 +298,7 @@
                             "column": 77,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 133,
+                            "line": 137,
                             "message": ""
                         },
                         {
@@ -290,7 +306,7 @@
                             "column": 109,
                             "durationMicroseconds": 0,
                             "functionName": "weight",
-                            "line": 133,
+                            "line": 137,
                             "message": ""
                         },
                         {
@@ -298,7 +314,7 @@
                             "column": 26,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 136,
+                            "line": 140,
                             "message": "Could not find property \"text\"."
                         },
                         {
@@ -306,7 +322,7 @@
                             "column": 40,
                             "durationMicroseconds": 0,
                             "functionName": "onEditingFinished",
-                            "line": 139,
+                            "line": 143,
                             "message": "Could not find signal \"editingFinished\"."
                         },
                         {
@@ -314,7 +330,7 @@
                             "column": 35,
                             "durationMicroseconds": 0,
                             "functionName": "weight",
-                            "line": 138,
+                            "line": 142,
                             "message": "Could not find property \"weight\"."
                         },
                         {
@@ -322,7 +338,7 @@
                             "column": 24,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 179,
+                            "line": 183,
                             "message": "Could not find property \"text\"."
                         },
                         {
@@ -330,7 +346,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 214,
+                            "line": 222,
                             "message": "Could not find signal \"clicked\"."
                         },
                         {
@@ -338,7 +354,7 @@
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 186,
+                            "line": 190,
                             "message": "Cannot access value for name startbutton"
                         },
                         {
@@ -346,7 +362,7 @@
                             "column": 31,
                             "durationMicroseconds": 0,
                             "functionName": "radius",
-                            "line": 189,
+                            "line": 193,
                             "message": ""
                         },
                         {
@@ -354,7 +370,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 194,
+                            "line": 198,
                             "message": "Cannot access value for name startbutton"
                         },
                         {
@@ -362,7 +378,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 195,
+                            "line": 199,
                             "message": ""
                         },
                         {
@@ -370,7 +386,7 @@
                             "column": 42,
                             "durationMicroseconds": 0,
                             "functionName": "horizontalAlignment",
-                            "line": 198,
+                            "line": 202,
                             "message": ""
                         },
                         {
@@ -378,7 +394,7 @@
                             "column": 40,
                             "durationMicroseconds": 0,
                             "functionName": "verticalAlignment",
-                            "line": 199,
+                            "line": 203,
                             "message": ""
                         },
                         {
@@ -386,7 +402,7 @@
                             "column": 45,
                             "durationMicroseconds": 0,
                             "functionName": "source",
-                            "line": 203,
+                            "line": 207,
                             "message": "Cannot access value for name startBg"
                         },
                         {
@@ -394,7 +410,7 @@
                             "column": 45,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 204,
+                            "line": 208,
                             "message": "Cannot access value for name startBg"
                         },
                         {
@@ -402,7 +418,7 @@
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 265,
+                            "line": 267,
                             "message": "Could not find signal \"clicked\"."
                         },
                         {
@@ -410,7 +426,7 @@
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 237,
+                            "line": 239,
                             "message": "Cannot access value for name openbutton"
                         },
                         {
@@ -418,7 +434,7 @@
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "radius",
-                            "line": 240,
+                            "line": 242,
                             "message": ""
                         },
                         {
@@ -426,7 +442,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 245,
+                            "line": 247,
                             "message": "Cannot access value for name openbutton"
                         },
                         {
@@ -434,7 +450,7 @@
                             "column": 28,
                             "durationMicroseconds": 0,
                             "functionName": "color",
-                            "line": 246,
+                            "line": 248,
                             "message": ""
                         },
                         {
@@ -442,7 +458,7 @@
                             "column": 42,
                             "durationMicroseconds": 0,
                             "functionName": "horizontalAlignment",
-                            "line": 249,
+                            "line": 251,
                             "message": ""
                         },
                         {
@@ -450,7 +466,7 @@
                             "column": 40,
                             "durationMicroseconds": 0,
                             "functionName": "verticalAlignment",
-                            "line": 250,
+                            "line": 252,
                             "message": ""
                         },
                         {
@@ -458,7 +474,7 @@
                             "column": 45,
                             "durationMicroseconds": 0,
                             "functionName": "source",
-                            "line": 254,
+                            "line": 256,
                             "message": "Cannot access value for name openBg"
                         },
                         {
@@ -466,7 +482,7 @@
                             "column": 45,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 255,
+                            "line": 257,
                             "message": "Cannot access value for name openBg"
                         }
                     ],

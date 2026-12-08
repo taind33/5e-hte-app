@@ -97,6 +97,9 @@ BoxWrap{
                     // Cổng đã lưu không còn trong danh sách (hoặc chưa từng chọn)
                     // -> -1 = "--", KHÔNG tự chọn cổng đầu tiên.
                     currentIndex: dashboard.availablePorts.indexOf(dashboard.comPort)
+                    // Khoá theo trạng thái kết nối THẬT: mở cổng lỗi / mất kết
+                    // nối giữa chừng -> tự mở lại để chọn cổng khác.
+                    enabled: !dashboard.isConnected
                     onActivated: (index) => dashboard.comPort = currentText
                     onPressedChanged: if(pressed) dashboard.refreshPorts()
                 }
@@ -117,6 +120,7 @@ BoxWrap{
                     Layout.fillWidth: true
                     model: ["9600", "19200", "38400", "115200","921600"]
                     currentIndex: model.indexOf(dashboard.baudRate.toString())
+                    enabled: !dashboard.isConnected
                     onActivated: (index) => dashboard.baudRate = parseInt(currentText)
                 }
             }
@@ -211,17 +215,15 @@ BoxWrap{
                     z: -1
                 }
 
+                // Không gán enabled cho 2 ô COM/Baud ở đây: trước đây khoá
+                // luôn sau startSession() kể cả khi mở cổng THẤT BẠI -> kẹt
+                // (không chọn được cổng khác, nút vẫn "BẮT ĐẦU PHIÊN"). Giờ 2
+                // ô bind theo dashboard.isConnected.
                 onClicked: {
-                    if(dashboard.isConnected) {
+                    if (dashboard.isConnected)
                         dashboard.stopSession()
-                        comNameCbb.enabled = true
-                        baudCbb.enabled = true
-                    }
-                    else {
+                    else
                         dashboard.startSession()
-                        comNameCbb.enabled = false
-                        baudCbb.enabled = false
-                    }
                 }
             }
 

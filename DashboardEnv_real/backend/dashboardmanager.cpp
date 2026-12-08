@@ -285,7 +285,10 @@ void DashboardManager::startSession() {
     m_serialPort->setFlowControl(QSerialPort::NoFlowControl);
 
     if (!m_serialPort->open(QIODevice::ReadWrite)) {
-        emit systemNotification("Error", "Không thể mở cổng " + m_comPort + " -  " + m_serialPort->errorString());
+        emit systemNotification("Error", "Không thể mở cổng " + m_comPort + " -  " + m_serialPort->errorString()
+                                + " (kiểm tra driver/thiết bị, hoặc chọn cổng khác)");
+        // Xoá lỗi để lần thử cổng khác không mang theo lỗi cũ.
+        m_serialPort->clearError();
         emit isConnectedChanged();
         return;
     }
@@ -1334,9 +1337,13 @@ void DashboardManager::parseIncomingData(const QByteArray &data) {
 
 
 void DashboardManager::handleSerialError(QSerialPort::SerialPortError error) {
-    if (error == QSerialPort::ResourceError) {
+    // ResourceError có thể phát nhiều lần liên tiếp (driver lỗi / rút cáp):
+    // chỉ xử lý khi cổng còn mở -> 1 thông báo, 1 lần stopSession(). Lỗi lúc
+    // MỞ cổng (OpenError, DeviceNotFound...) đã báo trong startSession().
+    if (error == QSerialPort::ResourceError && m_serialPort->isOpen()) {
         emit systemNotification("Error", "Mất kết nối thiết bị đột ngột (Cáp hở hoặc mất nguồn)!");
         stopSession();
+        m_serialPort->clearError();
     }
 }
 void DashboardManager::onAttUpdateRequested(int channel, double value)
