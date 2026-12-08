@@ -55,11 +55,12 @@ ApplicationWindow {
         function onIsDarkModeChanged() { dashboard.saveUi("darkMode", AppTheme.isDarkMode) }
     }
 
-    // F5: đọc tức thời cả 2 nguồn (AC + DC) - chỉ đọc, không đổi gì trên nguồn.
+    // F5: xoá đỉnh kích nổ đang giữ + đọc lại số đo cả 2 nguồn (AC + DC).
+    // Đồ thị giữ nguyên; không gửi lệnh đặt nào xuống nguồn.
     Shortcut {
         sequence: "F5"
         context: Qt.ApplicationShortcut
-        onActivated: dashboard.refreshAllPower()
+        onActivated: dashboard.refreshValues()
     }
 
     GridLayout {
@@ -256,9 +257,10 @@ ApplicationWindow {
             Layout.fillHeight: true
             spacing: 12
 
-            // 4 đồ thị = SỐ ĐO đọc từ chính nguồn (không phải giá trị đặt).
-            // Nút ⟳ trên mỗi ô đọc lại nguồn đó (2 ô AC dùng chung 1 lần đọc
-            // nên cùng cập nhật), F5 đọc cả 2 nguồn.
+            // 4 đồ thị = SỐ ĐO đọc từ chính nguồn (không phải giá trị đặt):
+            // Điện áp AC (+ ô tần số), Dòng AC, Điện áp DC, Dòng DC. Nút ⟳ trên
+            // mỗi ô đọc lại nguồn đó (2 ô AC dùng chung 1 lần đọc nên cùng cập
+            // nhật), F5 đọc cả 2 nguồn.
             MiniMonitorChart {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -270,6 +272,11 @@ ApplicationWindow {
                 historyMaxVal: dashboard.acSource.voltageMax
                 historyMinVal: dashboard.acSource.voltageMin
                 powerSource: dashboard.acSource
+                // Tần số đo (MEAS:FREQ?) - chỉ hiện số, không vẽ, không Max/Min.
+                showExtra: true
+                extraText: dashboard.acSource.freqHistory.length > 0
+                           ? dashboard.acSource.freq.toFixed(2) + "Hz" : "--"
+                extraTip: qsTr("Tần số AC đo được")
                 refreshEnabled: dashboard.isConnected
                 refreshTip: qsTr("Làm mới nguồn AC (F5: làm mới tất cả)")
                 onRefreshRequested: dashboard.refreshPower(1)
@@ -277,14 +284,14 @@ ApplicationWindow {
             MiniMonitorChart {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                boxTitle: qsTr("Tần số AC")
+                boxTitle: qsTr("Dòng điện AC")
                 isAC: true
-                iconSource: "qrc:/qt/qml/DashboardEnv/assets/images/freq.png"
-                unit: "Hz"
-                currentValue: dashboard.acSource.freq
-                dataSource: dashboard.acSource.freqHistory
-                historyMaxVal: dashboard.acSource.freqMax
-                historyMinVal: dashboard.acSource.freqMin
+                unit: "A"
+                decimals: 3
+                currentValue: dashboard.acSource.current
+                dataSource: dashboard.acSource.currentHistory
+                historyMaxVal: dashboard.acSource.currentMax
+                historyMinVal: dashboard.acSource.currentMin
                 powerSource: dashboard.acSource
                 refreshEnabled: dashboard.isConnected
                 refreshTip: qsTr("Làm mới nguồn AC (F5: làm mới tất cả)")
@@ -339,4 +346,4 @@ ApplicationWindow {
             Layout.fillHeight: true
         }
     }
-}
+}

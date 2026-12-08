@@ -32,7 +32,7 @@
                         {
                             "codegenResult": 0,
                             "column": 17,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 16000,
                             "functionName": "target",
                             "line": 54,
                             "message": ""
@@ -50,7 +50,7 @@
                             "column": 18,
                             "durationMicroseconds": 0,
                             "functionName": "context",
-                            "line": 61,
+                            "line": 62,
                             "message": ""
                         },
                         {
@@ -58,7 +58,7 @@
                             "column": 22,
                             "durationMicroseconds": 0,
                             "functionName": "onActivated",
-                            "line": 62,
+                            "line": 63,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -66,7 +66,7 @@
                             "column": 23,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 66,
+                            "line": 67,
                             "message": ""
                         },
                         {
@@ -74,7 +74,7 @@
                             "column": 54,
                             "durationMicroseconds": 0,
                             "functionName": "visible",
-                            "line": 131,
+                            "line": 132,
                             "message": "Could not find property \"visible\"."
                         },
                         {
@@ -82,7 +82,7 @@
                             "column": 55,
                             "durationMicroseconds": 0,
                             "functionName": "fillMode",
-                            "line": 148,
+                            "line": 149,
                             "message": ""
                         },
                         {
@@ -90,7 +90,7 @@
                             "column": 63,
                             "durationMicroseconds": 0,
                             "functionName": "centerIn",
-                            "line": 147,
+                            "line": 148,
                             "message": ""
                         },
                         {
@@ -98,7 +98,7 @@
                             "column": 58,
                             "durationMicroseconds": 0,
                             "functionName": "cursorShape",
-                            "line": 155,
+                            "line": 156,
                             "message": ""
                         },
                         {
@@ -106,7 +106,7 @@
                             "column": 59,
                             "durationMicroseconds": 0,
                             "functionName": "fill",
-                            "line": 153,
+                            "line": 154,
                             "message": ""
                         },
                         {
@@ -114,7 +114,7 @@
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 166,
+                            "line": 167,
                             "message": "Could not find signal \"clicked\"."
                         },
                         {
@@ -122,31 +122,31 @@
                             "column": 55,
                             "durationMicroseconds": 0,
                             "functionName": "fillMode",
+                            "line": 183,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 54,
+                            "durationMicroseconds": 0,
+                            "functionName": "opacity",
+                            "line": 185,
+                            "message": ""
+                        },
+                        {
+                            "codegenResult": 0,
+                            "column": 63,
+                            "durationMicroseconds": 0,
+                            "functionName": "centerIn",
                             "line": 182,
                             "message": ""
                         },
                         {
                             "codegenResult": 0,
-                            "column": 54,
-                            "durationMicroseconds": 0,
-                            "functionName": "opacity",
-                            "line": 184,
-                            "message": ""
-                        },
-                        {
-                            "codegenResult": 0,
-                            "column": 63,
-                            "durationMicroseconds": 0,
-                            "functionName": "centerIn",
-                            "line": 181,
-                            "message": ""
-                        },
-                        {
-                            "codegenResult": 0,
                             "column": 69,
                             "durationMicroseconds": 0,
                             "functionName": "verticalCenter",
-                            "line": 183,
+                            "line": 184,
                             "message": ""
                         },
                         {
@@ -154,7 +154,7 @@
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "onClicked",
-                            "line": 194,
+                            "line": 195,
                             "message": "Could not find signal \"clicked\"."
                         },
                         {
@@ -162,7 +162,7 @@
                             "column": 55,
                             "durationMicroseconds": 0,
                             "functionName": "fillMode",
-                            "line": 210,
+                            "line": 211,
                             "message": ""
                         },
                         {
@@ -170,7 +170,7 @@
                             "column": 54,
                             "durationMicroseconds": 0,
                             "functionName": "opacity",
-                            "line": 212,
+                            "line": 213,
                             "message": ""
                         },
                         {
@@ -178,7 +178,7 @@
                             "column": 63,
                             "durationMicroseconds": 0,
                             "functionName": "centerIn",
-                            "line": 209,
+                            "line": 210,
                             "message": ""
                         },
                         {
@@ -186,7 +186,7 @@
                             "column": 69,
                             "durationMicroseconds": 0,
                             "functionName": "verticalCenter",
-                            "line": 211,
+                            "line": 212,
                             "message": ""
                         },
                         {
@@ -194,7 +194,7 @@
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 224,
+                            "line": 225,
                             "message": ""
                         },
                         {
@@ -202,7 +202,7 @@
                             "column": 48,
                             "durationMicroseconds": 0,
                             "functionName": "text",
-                            "line": 229,
+                            "line": 230,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -210,7 +210,7 @@
                             "column": 47,
                             "durationMicroseconds": 0,
                             "functionName": "fillMode",
-                            "line": 239,
+                            "line": 240,
                             "message": ""
                         },
                         {
@@ -218,7 +218,7 @@
                             "column": 55,
                             "durationMicroseconds": 0,
                             "functionName": "alignment",
-                            "line": 240,
+                            "line": 241,
                             "message": ""
                         },
                         {
@@ -226,95 +226,47 @@
                             "column": 31,
                             "durationMicroseconds": 0,
                             "functionName": "currentValue",
-                            "line": 268,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 29,
-                            "durationMicroseconds": 0,
-                            "functionName": "dataSource",
-                            "line": 269,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 32,
-                            "durationMicroseconds": 0,
-                            "functionName": "historyMaxVal",
                             "line": 270,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 32,
+                            "column": 29,
                             "durationMicroseconds": 0,
-                            "functionName": "historyMinVal",
+                            "functionName": "dataSource",
                             "line": 271,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 30,
+                            "column": 32,
                             "durationMicroseconds": 0,
-                            "functionName": "powerSource",
+                            "functionName": "historyMaxVal",
                             "line": 272,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 33,
+                            "column": 32,
                             "durationMicroseconds": 0,
-                            "functionName": "refreshEnabled",
+                            "functionName": "historyMinVal",
                             "line": 273,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 37,
-                            "durationMicroseconds": 0,
-                            "functionName": "onRefreshRequested",
-                            "line": 275,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 31,
-                            "durationMicroseconds": 0,
-                            "functionName": "currentValue",
-                            "line": 284,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 29,
-                            "durationMicroseconds": 0,
-                            "functionName": "dataSource",
-                            "line": 285,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 32,
-                            "durationMicroseconds": 0,
-                            "functionName": "historyMaxVal",
-                            "line": 286,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
-                            "column": 32,
-                            "durationMicroseconds": 0,
-                            "functionName": "historyMinVal",
-                            "line": 287,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "powerSource",
-                            "line": 288,
+                            "line": 274,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 28,
+                            "durationMicroseconds": 0,
+                            "functionName": "extraText",
+                            "line": 277,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -322,7 +274,7 @@
                             "column": 33,
                             "durationMicroseconds": 0,
                             "functionName": "refreshEnabled",
-                            "line": 289,
+                            "line": 280,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -330,23 +282,23 @@
                             "column": 37,
                             "durationMicroseconds": 0,
                             "functionName": "onRefreshRequested",
+                            "line": 282,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 31,
+                            "durationMicroseconds": 0,
+                            "functionName": "currentValue",
                             "line": 291,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 31,
-                            "durationMicroseconds": 0,
-                            "functionName": "currentValue",
-                            "line": 299,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "dataSource",
-                            "line": 300,
+                            "line": 292,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -354,7 +306,7 @@
                             "column": 32,
                             "durationMicroseconds": 0,
                             "functionName": "historyMaxVal",
-                            "line": 301,
+                            "line": 293,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -362,7 +314,7 @@
                             "column": 32,
                             "durationMicroseconds": 0,
                             "functionName": "historyMinVal",
-                            "line": 302,
+                            "line": 294,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -370,7 +322,7 @@
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "powerSource",
-                            "line": 303,
+                            "line": 295,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -378,7 +330,7 @@
                             "column": 33,
                             "durationMicroseconds": 0,
                             "functionName": "refreshEnabled",
-                            "line": 304,
+                            "line": 296,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -386,23 +338,23 @@
                             "column": 37,
                             "durationMicroseconds": 0,
                             "functionName": "onRefreshRequested",
+                            "line": 298,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 31,
+                            "durationMicroseconds": 0,
+                            "functionName": "currentValue",
                             "line": 306,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
                             "codegenResult": 2,
-                            "column": 31,
-                            "durationMicroseconds": 0,
-                            "functionName": "currentValue",
-                            "line": 315,
-                            "message": "Cannot access value for name dashboard"
-                        },
-                        {
-                            "codegenResult": 2,
                             "column": 29,
                             "durationMicroseconds": 0,
                             "functionName": "dataSource",
-                            "line": 316,
+                            "line": 307,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -410,7 +362,7 @@
                             "column": 32,
                             "durationMicroseconds": 0,
                             "functionName": "historyMaxVal",
-                            "line": 317,
+                            "line": 308,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -418,7 +370,7 @@
                             "column": 32,
                             "durationMicroseconds": 0,
                             "functionName": "historyMinVal",
-                            "line": 318,
+                            "line": 309,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -426,7 +378,7 @@
                             "column": 30,
                             "durationMicroseconds": 0,
                             "functionName": "powerSource",
-                            "line": 319,
+                            "line": 310,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -434,7 +386,7 @@
                             "column": 33,
                             "durationMicroseconds": 0,
                             "functionName": "refreshEnabled",
-                            "line": 320,
+                            "line": 311,
                             "message": "Cannot access value for name dashboard"
                         },
                         {
@@ -442,7 +394,63 @@
                             "column": 37,
                             "durationMicroseconds": 0,
                             "functionName": "onRefreshRequested",
+                            "line": 313,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 31,
+                            "durationMicroseconds": 0,
+                            "functionName": "currentValue",
                             "line": 322,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 29,
+                            "durationMicroseconds": 0,
+                            "functionName": "dataSource",
+                            "line": 323,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 32,
+                            "durationMicroseconds": 0,
+                            "functionName": "historyMaxVal",
+                            "line": 324,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 32,
+                            "durationMicroseconds": 0,
+                            "functionName": "historyMinVal",
+                            "line": 325,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 30,
+                            "durationMicroseconds": 0,
+                            "functionName": "powerSource",
+                            "line": 326,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 33,
+                            "durationMicroseconds": 0,
+                            "functionName": "refreshEnabled",
+                            "line": 327,
+                            "message": "Cannot access value for name dashboard"
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 37,
+                            "durationMicroseconds": 0,
+                            "functionName": "onRefreshRequested",
+                            "line": 329,
                             "message": "Cannot access value for name dashboard"
                         }
                     ],

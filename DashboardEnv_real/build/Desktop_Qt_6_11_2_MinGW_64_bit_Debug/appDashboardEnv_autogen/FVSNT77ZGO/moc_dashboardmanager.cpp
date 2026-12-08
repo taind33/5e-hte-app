@@ -53,6 +53,10 @@ template <> constexpr inline auto DashboardManager::qt_create_metaobjectdata<qt_
         "boardDiagChanged",
         "scanningChanged",
         "kichNoPeakVoltageChanged",
+        "kichNoVoltageChanged",
+        "kichNoSampleAdded",
+        "x",
+        "v",
         "stagedAcVoltChanged",
         "stagedAcFreqChanged",
         "stagedDcVoltChanged",
@@ -87,6 +91,10 @@ template <> constexpr inline auto DashboardManager::qt_create_metaobjectdata<qt_
         "refreshPower",
         "dev",
         "refreshAllPower",
+        "refreshValues",
+        "resetKichNoPeak",
+        "kichNoHistory",
+        "QVariantList",
         "loadUi",
         "QVariant",
         "key",
@@ -124,7 +132,6 @@ template <> constexpr inline auto DashboardManager::qt_create_metaobjectdata<qt_
         "availablePorts",
         "commandLog",
         "adcChannels",
-        "QVariantList",
         "configPath",
         "isPortVerified",
         "linkDiagnosis",
@@ -134,6 +141,12 @@ template <> constexpr inline auto DashboardManager::qt_create_metaobjectdata<qt_
         "QVariantMap",
         "scanning",
         "kichNoPeakVoltage",
+        "kichNoHasPeak",
+        "kichNoPeakX",
+        "kichNoPeakTime",
+        "kichNoVoltage",
+        "kichNoHasData",
+        "kichNoT0Ms",
         "acVoltMin",
         "acVoltMax",
         "acFreqMin",
@@ -176,180 +189,204 @@ template <> constexpr inline auto DashboardManager::qt_create_metaobjectdata<qt_
         QtMocHelpers::SignalData<void()>(13, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'kichNoPeakVoltageChanged'
         QtMocHelpers::SignalData<void()>(14, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'stagedAcVoltChanged'
+        // Signal 'kichNoVoltageChanged'
         QtMocHelpers::SignalData<void()>(15, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'kichNoSampleAdded'
+        QtMocHelpers::SignalData<void(double, double)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 17 }, { QMetaType::Double, 18 },
+        }}),
+        // Signal 'stagedAcVoltChanged'
+        QtMocHelpers::SignalData<void()>(19, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'stagedAcFreqChanged'
-        QtMocHelpers::SignalData<void()>(16, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(20, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'stagedDcVoltChanged'
-        QtMocHelpers::SignalData<void()>(17, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(21, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'stagedDcCurrentChanged'
-        QtMocHelpers::SignalData<void()>(18, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(22, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'systemNotification'
-        QtMocHelpers::SignalData<void(QString, QString)>(19, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 20 }, { QMetaType::QString, 21 },
+        QtMocHelpers::SignalData<void(QString, QString)>(23, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 24 }, { QMetaType::QString, 25 },
         }}),
         // Slot 'handleSerialError'
-        QtMocHelpers::SlotData<void(QSerialPort::SerialPortError)>(22, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 23, 24 },
+        QtMocHelpers::SlotData<void(QSerialPort::SerialPortError)>(26, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 27, 28 },
         }}),
         // Slot 'generateSimulatedWave'
-        QtMocHelpers::SlotData<void()>(25, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(29, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onAttUpdateRequested'
-        QtMocHelpers::SlotData<void(int, double)>(26, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 27 }, { QMetaType::Double, 28 },
+        QtMocHelpers::SlotData<void(int, double)>(30, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 31 }, { QMetaType::Double, 32 },
         }}),
         // Slot 'sendPingProbe'
-        QtMocHelpers::SlotData<void()>(29, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onPingTimeout'
-        QtMocHelpers::SlotData<void()>(30, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onWaveWatchdog'
-        QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onAcPowerTimeout'
-        QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onDcPowerTimeout'
         QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onPingTimeout'
+        QtMocHelpers::SlotData<void()>(34, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onWaveWatchdog'
+        QtMocHelpers::SlotData<void()>(35, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onAcPowerTimeout'
+        QtMocHelpers::SlotData<void()>(36, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onDcPowerTimeout'
+        QtMocHelpers::SlotData<void()>(37, 2, QMC::AccessPrivate, QMetaType::Void),
         // Method 'startSession'
-        QtMocHelpers::MethodData<void()>(34, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(38, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'stopSession'
-        QtMocHelpers::MethodData<void()>(35, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(39, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'openLogFile'
-        QtMocHelpers::MethodData<void()>(36, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(40, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'requestAcPower'
-        QtMocHelpers::MethodData<bool(bool)>(37, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::Bool, 38 },
+        QtMocHelpers::MethodData<bool(bool)>(41, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::Bool, 42 },
         }}),
         // Method 'requestDcPower'
-        QtMocHelpers::MethodData<bool(bool)>(39, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::Bool, 38 },
+        QtMocHelpers::MethodData<bool(bool)>(43, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::Bool, 42 },
         }}),
         // Method 'setAcPower'
-        QtMocHelpers::MethodData<void(bool, uint16_t, uint16_t)>(40, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 38 }, { 0x80000000 | 41, 42 }, { 0x80000000 | 41, 43 },
+        QtMocHelpers::MethodData<void(bool, uint16_t, uint16_t)>(44, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 42 }, { 0x80000000 | 45, 46 }, { 0x80000000 | 45, 47 },
         }}),
         // Method 'setDcPower'
-        QtMocHelpers::MethodData<void(bool, uint16_t, double)>(44, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 38 }, { 0x80000000 | 41, 42 }, { QMetaType::Double, 45 },
+        QtMocHelpers::MethodData<void(bool, uint16_t, double)>(48, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 42 }, { 0x80000000 | 45, 46 }, { QMetaType::Double, 49 },
         }}),
         // Method 'refreshPower'
-        QtMocHelpers::MethodData<void(int)>(46, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 47 },
+        QtMocHelpers::MethodData<void(int)>(50, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 51 },
         }}),
         // Method 'refreshAllPower'
-        QtMocHelpers::MethodData<void()>(48, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(52, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'refreshValues'
+        QtMocHelpers::MethodData<void()>(53, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'resetKichNoPeak'
+        QtMocHelpers::MethodData<void()>(54, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'kichNoHistory'
+        QtMocHelpers::MethodData<QVariantList() const>(55, 2, QMC::AccessPublic, 0x80000000 | 56),
         // Method 'loadUi'
-        QtMocHelpers::MethodData<QVariant(const QString &, const QVariant &) const>(49, 2, QMC::AccessPublic, 0x80000000 | 50, {{
-            { QMetaType::QString, 51 }, { 0x80000000 | 50, 52 },
+        QtMocHelpers::MethodData<QVariant(const QString &, const QVariant &) const>(57, 2, QMC::AccessPublic, 0x80000000 | 58, {{
+            { QMetaType::QString, 59 }, { 0x80000000 | 58, 60 },
         }}),
         // Method 'loadUi'
-        QtMocHelpers::MethodData<QVariant(const QString &) const>(49, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 50, {{
-            { QMetaType::QString, 51 },
+        QtMocHelpers::MethodData<QVariant(const QString &) const>(57, 2, QMC::AccessPublic | QMC::MethodCloned, 0x80000000 | 58, {{
+            { QMetaType::QString, 59 },
         }}),
         // Method 'saveUi'
-        QtMocHelpers::MethodData<void(const QString &, const QVariant &)>(53, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 51 }, { 0x80000000 | 50, 28 },
+        QtMocHelpers::MethodData<void(const QString &, const QVariant &)>(61, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 59 }, { 0x80000000 | 58, 32 },
         }}),
         // Method 'applyDelayTime'
-        QtMocHelpers::MethodData<void(int)>(54, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 55 },
+        QtMocHelpers::MethodData<void(int)>(62, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 63 },
         }}),
         // Method 'refreshPorts'
-        QtMocHelpers::MethodData<void()>(56, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(64, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'isPortAvailable'
-        QtMocHelpers::MethodData<bool(const QString &) const>(57, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::QString, 58 },
+        QtMocHelpers::MethodData<bool(const QString &) const>(65, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::QString, 66 },
         }}),
         // Method 'resetSystem'
-        QtMocHelpers::MethodData<void()>(59, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(67, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'sendCommand'
-        QtMocHelpers::MethodData<void(const QString &)>(60, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 61 },
+        QtMocHelpers::MethodData<void(const QString &)>(68, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 69 },
         }}),
         // Method 'executeCommand'
-        QtMocHelpers::MethodData<void(const QString &)>(62, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 63 },
+        QtMocHelpers::MethodData<void(const QString &)>(70, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 71 },
         }}),
         // Method 'cliCompletions'
-        QtMocHelpers::MethodData<QStringList(const QString &) const>(64, 2, QMC::AccessPublic, QMetaType::QStringList, {{
-            { QMetaType::QString, 65 },
+        QtMocHelpers::MethodData<QStringList(const QString &) const>(72, 2, QMC::AccessPublic, QMetaType::QStringList, {{
+            { QMetaType::QString, 73 },
         }}),
         // Method 'clearCommandLog'
-        QtMocHelpers::MethodData<void()>(66, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(74, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'calibrateRf'
-        QtMocHelpers::MethodData<bool(double)>(67, 2, QMC::AccessPublic, QMetaType::Bool, {{
-            { QMetaType::Double, 68 },
+        QtMocHelpers::MethodData<bool(double)>(75, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { QMetaType::Double, 76 },
         }}),
         // Method 'clearRfCalibration'
-        QtMocHelpers::MethodData<void()>(69, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(77, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'clearRfCalPoint'
-        QtMocHelpers::MethodData<void(double)>(70, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Double, 71 },
+        QtMocHelpers::MethodData<void(double)>(78, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 79 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'acSource'
-        QtMocHelpers::PropertyData<ACsource*>(72, 0x80000000 | 73, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<ACsource*>(80, 0x80000000 | 81, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'dcSource'
-        QtMocHelpers::PropertyData<DCsource*>(74, 0x80000000 | 75, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<DCsource*>(82, 0x80000000 | 83, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'rfController'
-        QtMocHelpers::PropertyData<RfController*>(76, 0x80000000 | 77, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
+        QtMocHelpers::PropertyData<RfController*>(84, 0x80000000 | 85, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Constant),
         // property 'comPort'
-        QtMocHelpers::PropertyData<QString>(78, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<QString>(86, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
         // property 'baudRate'
-        QtMocHelpers::PropertyData<int>(79, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 1),
+        QtMocHelpers::PropertyData<int>(87, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 1),
         // property 'delayTime'
-        QtMocHelpers::PropertyData<int>(80, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 2),
+        QtMocHelpers::PropertyData<int>(88, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 2),
         // property 'sessionName'
-        QtMocHelpers::PropertyData<QString>(81, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet | QMC::Final, 3),
+        QtMocHelpers::PropertyData<QString>(89, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet | QMC::Final, 3),
         // property 'isConnected'
-        QtMocHelpers::PropertyData<bool>(82, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 4),
+        QtMocHelpers::PropertyData<bool>(90, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 4),
         // property 'availablePorts'
-        QtMocHelpers::PropertyData<QStringList>(83, QMetaType::QStringList, QMC::DefaultPropertyFlags | QMC::Final, 5),
+        QtMocHelpers::PropertyData<QStringList>(91, QMetaType::QStringList, QMC::DefaultPropertyFlags | QMC::Final, 5),
         // property 'commandLog'
-        QtMocHelpers::PropertyData<QStringList>(84, QMetaType::QStringList, QMC::DefaultPropertyFlags | QMC::Final, 6),
+        QtMocHelpers::PropertyData<QStringList>(92, QMetaType::QStringList, QMC::DefaultPropertyFlags | QMC::Final, 6),
         // property 'adcChannels'
-        QtMocHelpers::PropertyData<QVariantList>(85, 0x80000000 | 86, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Final, 7),
+        QtMocHelpers::PropertyData<QVariantList>(93, 0x80000000 | 56, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Final, 7),
         // property 'configPath'
-        QtMocHelpers::PropertyData<QString>(87, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Constant | QMC::Final),
+        QtMocHelpers::PropertyData<QString>(94, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Constant | QMC::Final),
         // property 'isPortVerified'
-        QtMocHelpers::PropertyData<bool>(88, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 8),
+        QtMocHelpers::PropertyData<bool>(95, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 8),
         // property 'linkDiagnosis'
-        QtMocHelpers::PropertyData<QString>(89, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 9),
+        QtMocHelpers::PropertyData<QString>(96, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 9),
         // property 'linkDiagnosisShort'
-        QtMocHelpers::PropertyData<QString>(90, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 9),
+        QtMocHelpers::PropertyData<QString>(97, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 9),
         // property 'boardFirmware'
-        QtMocHelpers::PropertyData<QString>(91, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 10),
+        QtMocHelpers::PropertyData<QString>(98, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 10),
         // property 'boardDiag'
-        QtMocHelpers::PropertyData<QVariantMap>(92, 0x80000000 | 93, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Final, 10),
+        QtMocHelpers::PropertyData<QVariantMap>(99, 0x80000000 | 100, QMC::DefaultPropertyFlags | QMC::EnumOrFlag | QMC::Final, 10),
         // property 'scanning'
-        QtMocHelpers::PropertyData<bool>(94, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 11),
+        QtMocHelpers::PropertyData<bool>(101, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 11),
         // property 'kichNoPeakVoltage'
-        QtMocHelpers::PropertyData<double>(95, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Final, 12),
+        QtMocHelpers::PropertyData<double>(102, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Final, 12),
+        // property 'kichNoHasPeak'
+        QtMocHelpers::PropertyData<bool>(103, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 12),
+        // property 'kichNoPeakX'
+        QtMocHelpers::PropertyData<double>(104, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Final, 12),
+        // property 'kichNoPeakTime'
+        QtMocHelpers::PropertyData<QString>(105, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Final, 12),
+        // property 'kichNoVoltage'
+        QtMocHelpers::PropertyData<double>(106, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Final, 13),
+        // property 'kichNoHasData'
+        QtMocHelpers::PropertyData<bool>(107, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Final, 13),
+        // property 'kichNoT0Ms'
+        QtMocHelpers::PropertyData<double>(108, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Final, 13),
         // property 'acVoltMin'
-        QtMocHelpers::PropertyData<int>(96, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(109, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'acVoltMax'
-        QtMocHelpers::PropertyData<int>(97, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(110, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'acFreqMin'
-        QtMocHelpers::PropertyData<int>(98, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(111, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'acFreqMax'
-        QtMocHelpers::PropertyData<int>(99, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(112, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'dcVoltMin'
-        QtMocHelpers::PropertyData<int>(100, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(113, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'dcVoltMax'
-        QtMocHelpers::PropertyData<int>(101, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<int>(114, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'dcCurrentMin'
-        QtMocHelpers::PropertyData<double>(102, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<double>(115, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'dcCurrentMax'
-        QtMocHelpers::PropertyData<double>(103, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<double>(116, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'attMax'
-        QtMocHelpers::PropertyData<double>(104, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
+        QtMocHelpers::PropertyData<double>(117, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Constant),
         // property 'stagedAcVolt'
-        QtMocHelpers::PropertyData<double>(105, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 13),
+        QtMocHelpers::PropertyData<double>(118, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
         // property 'stagedAcFreq'
-        QtMocHelpers::PropertyData<double>(106, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 14),
+        QtMocHelpers::PropertyData<double>(119, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
         // property 'stagedDcVolt'
-        QtMocHelpers::PropertyData<double>(107, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 15),
+        QtMocHelpers::PropertyData<double>(120, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 17),
         // property 'stagedDcCurrent'
-        QtMocHelpers::PropertyData<double>(108, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 16),
+        QtMocHelpers::PropertyData<double>(121, QMetaType::Double, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 18),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -384,49 +421,55 @@ void DashboardManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
         case 10: _t->boardDiagChanged(); break;
         case 11: _t->scanningChanged(); break;
         case 12: _t->kichNoPeakVoltageChanged(); break;
-        case 13: _t->stagedAcVoltChanged(); break;
-        case 14: _t->stagedAcFreqChanged(); break;
-        case 15: _t->stagedDcVoltChanged(); break;
-        case 16: _t->stagedDcCurrentChanged(); break;
-        case 17: _t->systemNotification((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 18: _t->handleSerialError((*reinterpret_cast<std::add_pointer_t<QSerialPort::SerialPortError>>(_a[1]))); break;
-        case 19: _t->generateSimulatedWave(); break;
-        case 20: _t->onAttUpdateRequested((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
-        case 21: _t->sendPingProbe(); break;
-        case 22: _t->onPingTimeout(); break;
-        case 23: _t->onWaveWatchdog(); break;
-        case 24: _t->onAcPowerTimeout(); break;
-        case 25: _t->onDcPowerTimeout(); break;
-        case 26: _t->startSession(); break;
-        case 27: _t->stopSession(); break;
-        case 28: _t->openLogFile(); break;
-        case 29: { bool _r = _t->requestAcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
+        case 13: _t->kichNoVoltageChanged(); break;
+        case 14: _t->kichNoSampleAdded((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 15: _t->stagedAcVoltChanged(); break;
+        case 16: _t->stagedAcFreqChanged(); break;
+        case 17: _t->stagedDcVoltChanged(); break;
+        case 18: _t->stagedDcCurrentChanged(); break;
+        case 19: _t->systemNotification((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 20: _t->handleSerialError((*reinterpret_cast<std::add_pointer_t<QSerialPort::SerialPortError>>(_a[1]))); break;
+        case 21: _t->generateSimulatedWave(); break;
+        case 22: _t->onAttUpdateRequested((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 23: _t->sendPingProbe(); break;
+        case 24: _t->onPingTimeout(); break;
+        case 25: _t->onWaveWatchdog(); break;
+        case 26: _t->onAcPowerTimeout(); break;
+        case 27: _t->onDcPowerTimeout(); break;
+        case 28: _t->startSession(); break;
+        case 29: _t->stopSession(); break;
+        case 30: _t->openLogFile(); break;
+        case 31: { bool _r = _t->requestAcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 30: { bool _r = _t->requestDcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
+        case 32: { bool _r = _t->requestDcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 31: _t->setAcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[3]))); break;
-        case 32: _t->setDcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
-        case 33: _t->refreshPower((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 34: _t->refreshAllPower(); break;
-        case 35: { QVariant _r = _t->loadUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariant>>(_a[2])));
+        case 33: _t->setAcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[3]))); break;
+        case 34: _t->setDcPower((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<uint16_t>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
+        case 35: _t->refreshPower((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 36: _t->refreshAllPower(); break;
+        case 37: _t->refreshValues(); break;
+        case 38: _t->resetKichNoPeak(); break;
+        case 39: { QVariantList _r = _t->kichNoHistory();
+            if (_a[0]) *reinterpret_cast<QVariantList*>(_a[0]) = std::move(_r); }  break;
+        case 40: { QVariant _r = _t->loadUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariant>>(_a[2])));
             if (_a[0]) *reinterpret_cast<QVariant*>(_a[0]) = std::move(_r); }  break;
-        case 36: { QVariant _r = _t->loadUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 41: { QVariant _r = _t->loadUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QVariant*>(_a[0]) = std::move(_r); }  break;
-        case 37: _t->saveUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariant>>(_a[2]))); break;
-        case 38: _t->applyDelayTime((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 39: _t->refreshPorts(); break;
-        case 40: { bool _r = _t->isPortAvailable((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 42: _t->saveUi((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QVariant>>(_a[2]))); break;
+        case 43: _t->applyDelayTime((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 44: _t->refreshPorts(); break;
+        case 45: { bool _r = _t->isPortAvailable((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 41: _t->resetSystem(); break;
-        case 42: _t->sendCommand((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 43: _t->executeCommand((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 44: { QStringList _r = _t->cliCompletions((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 46: _t->resetSystem(); break;
+        case 47: _t->sendCommand((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 48: _t->executeCommand((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 49: { QStringList _r = _t->cliCompletions((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QStringList*>(_a[0]) = std::move(_r); }  break;
-        case 45: _t->clearCommandLog(); break;
-        case 46: { bool _r = _t->calibrateRf((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])));
+        case 50: _t->clearCommandLog(); break;
+        case 51: { bool _r = _t->calibrateRf((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])));
             if (_a[0]) *reinterpret_cast<bool*>(_a[0]) = std::move(_r); }  break;
-        case 47: _t->clearRfCalibration(); break;
-        case 48: _t->clearRfCalPoint((*reinterpret_cast<std::add_pointer_t<double>>(_a[1]))); break;
+        case 52: _t->clearRfCalibration(); break;
+        case 53: _t->clearRfCalPoint((*reinterpret_cast<std::add_pointer_t<double>>(_a[1]))); break;
         default: ;
         }
     }
@@ -457,15 +500,19 @@ void DashboardManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
             return;
         if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::kichNoPeakVoltageChanged, 12))
             return;
-        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedAcVoltChanged, 13))
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::kichNoVoltageChanged, 13))
             return;
-        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedAcFreqChanged, 14))
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)(double , double )>(_a, &DashboardManager::kichNoSampleAdded, 14))
             return;
-        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedDcVoltChanged, 15))
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedAcVoltChanged, 15))
             return;
-        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedDcCurrentChanged, 16))
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedAcFreqChanged, 16))
             return;
-        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)(QString , QString )>(_a, &DashboardManager::systemNotification, 17))
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedDcVoltChanged, 17))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)()>(_a, &DashboardManager::stagedDcCurrentChanged, 18))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (DashboardManager::*)(QString , QString )>(_a, &DashboardManager::systemNotification, 19))
             return;
     }
     if (_c == QMetaObject::RegisterPropertyMetaType) {
@@ -501,19 +548,25 @@ void DashboardManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
         case 16: *reinterpret_cast<QVariantMap*>(_v) = _t->boardDiag(); break;
         case 17: *reinterpret_cast<bool*>(_v) = _t->scanning(); break;
         case 18: *reinterpret_cast<double*>(_v) = _t->kichNoPeakVoltage(); break;
-        case 19: *reinterpret_cast<int*>(_v) = _t->acVoltMin(); break;
-        case 20: *reinterpret_cast<int*>(_v) = _t->acVoltMax(); break;
-        case 21: *reinterpret_cast<int*>(_v) = _t->acFreqMin(); break;
-        case 22: *reinterpret_cast<int*>(_v) = _t->acFreqMax(); break;
-        case 23: *reinterpret_cast<int*>(_v) = _t->dcVoltMin(); break;
-        case 24: *reinterpret_cast<int*>(_v) = _t->dcVoltMax(); break;
-        case 25: *reinterpret_cast<double*>(_v) = _t->dcCurrentMin(); break;
-        case 26: *reinterpret_cast<double*>(_v) = _t->dcCurrentMax(); break;
-        case 27: *reinterpret_cast<double*>(_v) = _t->attMax(); break;
-        case 28: *reinterpret_cast<double*>(_v) = _t->stagedAcVolt(); break;
-        case 29: *reinterpret_cast<double*>(_v) = _t->stagedAcFreq(); break;
-        case 30: *reinterpret_cast<double*>(_v) = _t->stagedDcVolt(); break;
-        case 31: *reinterpret_cast<double*>(_v) = _t->stagedDcCurrent(); break;
+        case 19: *reinterpret_cast<bool*>(_v) = _t->kichNoHasPeak(); break;
+        case 20: *reinterpret_cast<double*>(_v) = _t->kichNoPeakX(); break;
+        case 21: *reinterpret_cast<QString*>(_v) = _t->kichNoPeakTime(); break;
+        case 22: *reinterpret_cast<double*>(_v) = _t->kichNoVoltage(); break;
+        case 23: *reinterpret_cast<bool*>(_v) = _t->kichNoHasData(); break;
+        case 24: *reinterpret_cast<double*>(_v) = _t->kichNoT0Ms(); break;
+        case 25: *reinterpret_cast<int*>(_v) = _t->acVoltMin(); break;
+        case 26: *reinterpret_cast<int*>(_v) = _t->acVoltMax(); break;
+        case 27: *reinterpret_cast<int*>(_v) = _t->acFreqMin(); break;
+        case 28: *reinterpret_cast<int*>(_v) = _t->acFreqMax(); break;
+        case 29: *reinterpret_cast<int*>(_v) = _t->dcVoltMin(); break;
+        case 30: *reinterpret_cast<int*>(_v) = _t->dcVoltMax(); break;
+        case 31: *reinterpret_cast<double*>(_v) = _t->dcCurrentMin(); break;
+        case 32: *reinterpret_cast<double*>(_v) = _t->dcCurrentMax(); break;
+        case 33: *reinterpret_cast<double*>(_v) = _t->attMax(); break;
+        case 34: *reinterpret_cast<double*>(_v) = _t->stagedAcVolt(); break;
+        case 35: *reinterpret_cast<double*>(_v) = _t->stagedAcFreq(); break;
+        case 36: *reinterpret_cast<double*>(_v) = _t->stagedDcVolt(); break;
+        case 37: *reinterpret_cast<double*>(_v) = _t->stagedDcCurrent(); break;
         default: break;
         }
     }
@@ -524,10 +577,10 @@ void DashboardManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
         case 4: _t->setBaudRate(*reinterpret_cast<int*>(_v)); break;
         case 5: _t->setDelayTime(*reinterpret_cast<int*>(_v)); break;
         case 6: _t->setSessionName(*reinterpret_cast<QString*>(_v)); break;
-        case 28: _t->setStagedAcVolt(*reinterpret_cast<double*>(_v)); break;
-        case 29: _t->setStagedAcFreq(*reinterpret_cast<double*>(_v)); break;
-        case 30: _t->setStagedDcVolt(*reinterpret_cast<double*>(_v)); break;
-        case 31: _t->setStagedDcCurrent(*reinterpret_cast<double*>(_v)); break;
+        case 34: _t->setStagedAcVolt(*reinterpret_cast<double*>(_v)); break;
+        case 35: _t->setStagedAcFreq(*reinterpret_cast<double*>(_v)); break;
+        case 36: _t->setStagedDcVolt(*reinterpret_cast<double*>(_v)); break;
+        case 37: _t->setStagedDcCurrent(*reinterpret_cast<double*>(_v)); break;
         default: break;
         }
     }
@@ -552,20 +605,20 @@ int DashboardManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 49)
+        if (_id < 54)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 49;
+        _id -= 54;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 49)
+        if (_id < 54)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 49;
+        _id -= 54;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 32;
+        _id -= 38;
     }
     return _id;
 }
@@ -649,32 +702,44 @@ void DashboardManager::kichNoPeakVoltageChanged()
 }
 
 // SIGNAL 13
-void DashboardManager::stagedAcVoltChanged()
+void DashboardManager::kichNoVoltageChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 13, nullptr);
 }
 
 // SIGNAL 14
-void DashboardManager::stagedAcFreqChanged()
+void DashboardManager::kichNoSampleAdded(double _t1, double _t2)
 {
-    QMetaObject::activate(this, &staticMetaObject, 14, nullptr);
+    QMetaObject::activate<void>(this, &staticMetaObject, 14, nullptr, _t1, _t2);
 }
 
 // SIGNAL 15
-void DashboardManager::stagedDcVoltChanged()
+void DashboardManager::stagedAcVoltChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 15, nullptr);
 }
 
 // SIGNAL 16
-void DashboardManager::stagedDcCurrentChanged()
+void DashboardManager::stagedAcFreqChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 16, nullptr);
 }
 
 // SIGNAL 17
+void DashboardManager::stagedDcVoltChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 17, nullptr);
+}
+
+// SIGNAL 18
+void DashboardManager::stagedDcCurrentChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 18, nullptr);
+}
+
+// SIGNAL 19
 void DashboardManager::systemNotification(QString _t1, QString _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 17, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 19, nullptr, _t1, _t2);
 }
 QT_WARNING_POP

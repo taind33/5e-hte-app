@@ -472,22 +472,22 @@
                 "methods": [
                     {
                         "access": "public",
-                        "index": 26,
-                        "lineNumber": 157,
+                        "index": 28,
+                        "lineNumber": 174,
                         "name": "startSession",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 27,
-                        "lineNumber": 158,
+                        "index": 29,
+                        "lineNumber": 175,
                         "name": "stopSession",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 28,
-                        "lineNumber": 159,
+                        "index": 30,
+                        "lineNumber": 176,
                         "name": "openLogFile",
                         "returnType": "void"
                     },
@@ -499,8 +499,8 @@
                                 "type": "bool"
                             }
                         ],
-                        "index": 29,
-                        "lineNumber": 164,
+                        "index": 31,
+                        "lineNumber": 181,
                         "name": "requestAcPower",
                         "returnType": "bool"
                     },
@@ -512,8 +512,8 @@
                                 "type": "bool"
                             }
                         ],
-                        "index": 30,
-                        "lineNumber": 165,
+                        "index": 32,
+                        "lineNumber": 182,
                         "name": "requestDcPower",
                         "returnType": "bool"
                     },
@@ -533,8 +533,8 @@
                                 "type": "uint16_t"
                             }
                         ],
-                        "index": 31,
-                        "lineNumber": 166,
+                        "index": 33,
+                        "lineNumber": 183,
                         "name": "setAcPower",
                         "returnType": "void"
                     },
@@ -554,8 +554,8 @@
                                 "type": "double"
                             }
                         ],
-                        "index": 32,
-                        "lineNumber": 167,
+                        "index": 34,
+                        "lineNumber": 184,
                         "name": "setDcPower",
                         "returnType": "void"
                     },
@@ -567,17 +567,39 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 33,
-                        "lineNumber": 172,
+                        "index": 35,
+                        "lineNumber": 189,
                         "name": "refreshPower",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 34,
-                        "lineNumber": 173,
+                        "index": 36,
+                        "lineNumber": 190,
                         "name": "refreshAllPower",
                         "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 37,
+                        "lineNumber": 194,
+                        "name": "refreshValues",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 38,
+                        "lineNumber": 197,
+                        "name": "resetKichNoPeak",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 39,
+                        "isConst": true,
+                        "lineNumber": 199,
+                        "name": "kichNoHistory",
+                        "returnType": "QVariantList"
                     },
                     {
                         "access": "public",
@@ -591,9 +613,9 @@
                                 "type": "QVariant"
                             }
                         ],
-                        "index": 35,
+                        "index": 40,
                         "isConst": true,
-                        "lineNumber": 177,
+                        "lineNumber": 203,
                         "name": "loadUi",
                         "returnType": "QVariant"
                     },
@@ -605,10 +627,10 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 36,
+                        "index": 41,
                         "isCloned": true,
                         "isConst": true,
-                        "lineNumber": 177,
+                        "lineNumber": 203,
                         "name": "loadUi",
                         "returnType": "QVariant"
                     },
@@ -624,8 +646,8 @@
                                 "type": "QVariant"
                             }
                         ],
-                        "index": 37,
-                        "lineNumber": 178,
+                        "index": 42,
+                        "lineNumber": 204,
                         "name": "saveUi",
                         "returnType": "void"
                     },
@@ -637,15 +659,15 @@
                                 "type": "int"
                             }
                         ],
-                        "index": 38,
-                        "lineNumber": 179,
+                        "index": 43,
+                        "lineNumber": 205,
                         "name": "applyDelayTime",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
-                        "index": 39,
-                        "lineNumber": 180,
+                        "index": 44,
+                        "lineNumber": 206,
                         "name": "refreshPorts",
                         "returnType": "void"
                     },
@@ -657,16 +679,16 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 40,
+                        "index": 45,
                         "isConst": true,
-                        "lineNumber": 181,
+                        "lineNumber": 207,
                         "name": "isPortAvailable",
                         "returnType": "bool"
                     },
                     {
                         "access": "public",
-                        "index": 41,
-                        "lineNumber": 183,
+                        "index": 46,
+                        "lineNumber": 209,
                         "name": "resetSystem",
                         "returnType": "void"
                     },
@@ -678,8 +700,8 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 42,
-                        "lineNumber": 184,
+                        "index": 47,
+                        "lineNumber": 210,
                         "name": "sendCommand",
                         "returnType": "void"
                     },
@@ -691,8 +713,8 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 43,
-                        "lineNumber": 190,
+                        "index": 48,
+                        "lineNumber": 216,
                         "name": "executeCommand",
                         "returnType": "void"
                     },
@@ -704,16 +726,16 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 44,
+                        "index": 49,
                         "isConst": true,
-                        "lineNumber": 192,
+                        "lineNumber": 218,
                         "name": "cliCompletions",
                         "returnType": "QStringList"
                     },
                     {
                         "access": "public",
-                        "index": 45,
-                        "lineNumber": 193,
+                        "index": 50,
+                        "lineNumber": 219,
                         "name": "clearCommandLog",
                         "returnType": "void"
                     },
@@ -725,15 +747,15 @@
                                 "type": "double"
                             }
                         ],
-                        "index": 46,
-                        "lineNumber": 207,
+                        "index": 51,
+                        "lineNumber": 233,
                         "name": "calibrateRf",
                         "returnType": "bool"
                     },
                     {
                         "access": "public",
-                        "index": 47,
-                        "lineNumber": 208,
+                        "index": 52,
+                        "lineNumber": 234,
                         "name": "clearRfCalibration",
                         "returnType": "void"
                     },
@@ -745,8 +767,8 @@
                                 "type": "double"
                             }
                         ],
-                        "index": 48,
-                        "lineNumber": 209,
+                        "index": 53,
+                        "lineNumber": 235,
                         "name": "clearRfCalPoint",
                         "returnType": "void"
                     }
@@ -1077,11 +1099,113 @@
                         "virtual": false
                     },
                     {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 19,
+                        "lineNumber": 72,
+                        "name": "kichNoHasPeak",
+                        "notify": "kichNoPeakVoltageChanged",
+                        "override": false,
+                        "read": "kichNoHasPeak",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 20,
+                        "lineNumber": 73,
+                        "name": "kichNoPeakX",
+                        "notify": "kichNoPeakVoltageChanged",
+                        "override": false,
+                        "read": "kichNoPeakX",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "double",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 21,
+                        "lineNumber": 74,
+                        "name": "kichNoPeakTime",
+                        "notify": "kichNoPeakVoltageChanged",
+                        "override": false,
+                        "read": "kichNoPeakTime",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 22,
+                        "lineNumber": 79,
+                        "name": "kichNoVoltage",
+                        "notify": "kichNoVoltageChanged",
+                        "override": false,
+                        "read": "kichNoVoltage",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "double",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 23,
+                        "lineNumber": 80,
+                        "name": "kichNoHasData",
+                        "notify": "kichNoVoltageChanged",
+                        "override": false,
+                        "read": "kichNoHasData",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": true,
+                        "index": 24,
+                        "lineNumber": 81,
+                        "name": "kichNoT0Ms",
+                        "notify": "kichNoVoltageChanged",
+                        "override": false,
+                        "read": "kichNoT0Ms",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "double",
+                        "user": false,
+                        "virtual": false
+                    },
+                    {
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 19,
-                        "lineNumber": 79,
+                        "index": 25,
+                        "lineNumber": 90,
                         "name": "acVoltMin",
                         "override": false,
                         "read": "acVoltMin",
@@ -1096,8 +1220,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 20,
-                        "lineNumber": 80,
+                        "index": 26,
+                        "lineNumber": 91,
                         "name": "acVoltMax",
                         "override": false,
                         "read": "acVoltMax",
@@ -1112,8 +1236,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 21,
-                        "lineNumber": 81,
+                        "index": 27,
+                        "lineNumber": 92,
                         "name": "acFreqMin",
                         "override": false,
                         "read": "acFreqMin",
@@ -1128,8 +1252,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 22,
-                        "lineNumber": 82,
+                        "index": 28,
+                        "lineNumber": 93,
                         "name": "acFreqMax",
                         "override": false,
                         "read": "acFreqMax",
@@ -1144,8 +1268,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 23,
-                        "lineNumber": 83,
+                        "index": 29,
+                        "lineNumber": 94,
                         "name": "dcVoltMin",
                         "override": false,
                         "read": "dcVoltMin",
@@ -1160,8 +1284,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 24,
-                        "lineNumber": 84,
+                        "index": 30,
+                        "lineNumber": 95,
                         "name": "dcVoltMax",
                         "override": false,
                         "read": "dcVoltMax",
@@ -1176,8 +1300,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 25,
-                        "lineNumber": 85,
+                        "index": 31,
+                        "lineNumber": 96,
                         "name": "dcCurrentMin",
                         "override": false,
                         "read": "dcCurrentMin",
@@ -1192,8 +1316,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 26,
-                        "lineNumber": 86,
+                        "index": 32,
+                        "lineNumber": 97,
                         "name": "dcCurrentMax",
                         "override": false,
                         "read": "dcCurrentMax",
@@ -1208,8 +1332,8 @@
                         "constant": true,
                         "designable": true,
                         "final": false,
-                        "index": 27,
-                        "lineNumber": 87,
+                        "index": 33,
+                        "lineNumber": 98,
                         "name": "attMax",
                         "override": false,
                         "read": "attMax",
@@ -1224,8 +1348,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 28,
-                        "lineNumber": 98,
+                        "index": 34,
+                        "lineNumber": 109,
                         "name": "stagedAcVolt",
                         "notify": "stagedAcVoltChanged",
                         "override": false,
@@ -1242,8 +1366,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 29,
-                        "lineNumber": 99,
+                        "index": 35,
+                        "lineNumber": 110,
                         "name": "stagedAcFreq",
                         "notify": "stagedAcFreqChanged",
                         "override": false,
@@ -1260,8 +1384,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 30,
-                        "lineNumber": 100,
+                        "index": 36,
+                        "lineNumber": 111,
                         "name": "stagedDcVolt",
                         "notify": "stagedDcVoltChanged",
                         "override": false,
@@ -1278,8 +1402,8 @@
                         "constant": false,
                         "designable": true,
                         "final": false,
-                        "index": 31,
-                        "lineNumber": 101,
+                        "index": 37,
+                        "lineNumber": 112,
                         "name": "stagedDcCurrent",
                         "notify": "stagedDcCurrentChanged",
                         "override": false,
@@ -1298,119 +1422,143 @@
                     {
                         "access": "public",
                         "index": 0,
-                        "lineNumber": 212,
+                        "lineNumber": 238,
                         "name": "comPortChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 1,
-                        "lineNumber": 213,
+                        "lineNumber": 239,
                         "name": "baudRateChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 2,
-                        "lineNumber": 214,
+                        "lineNumber": 240,
                         "name": "delayTimeChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 3,
-                        "lineNumber": 215,
+                        "lineNumber": 241,
                         "name": "sessionNameChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 4,
-                        "lineNumber": 216,
+                        "lineNumber": 242,
                         "name": "isConnectedChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 5,
-                        "lineNumber": 217,
+                        "lineNumber": 243,
                         "name": "availablePortsChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 6,
-                        "lineNumber": 218,
+                        "lineNumber": 244,
                         "name": "commandLogChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 7,
-                        "lineNumber": 219,
+                        "lineNumber": 245,
                         "name": "adcChannelsChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 8,
-                        "lineNumber": 220,
+                        "lineNumber": 246,
                         "name": "isPortVerifiedChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 9,
-                        "lineNumber": 221,
+                        "lineNumber": 247,
                         "name": "linkDiagnosisChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 10,
-                        "lineNumber": 222,
+                        "lineNumber": 248,
                         "name": "boardDiagChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 11,
-                        "lineNumber": 223,
+                        "lineNumber": 249,
                         "name": "scanningChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 12,
-                        "lineNumber": 224,
+                        "lineNumber": 250,
                         "name": "kichNoPeakVoltageChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 13,
-                        "lineNumber": 225,
-                        "name": "stagedAcVoltChanged",
+                        "lineNumber": 251,
+                        "name": "kichNoVoltageChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
+                        "arguments": [
+                            {
+                                "name": "x",
+                                "type": "double"
+                            },
+                            {
+                                "name": "v",
+                                "type": "double"
+                            }
+                        ],
                         "index": 14,
-                        "lineNumber": 226,
-                        "name": "stagedAcFreqChanged",
+                        "lineNumber": 252,
+                        "name": "kichNoSampleAdded",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 15,
-                        "lineNumber": 227,
-                        "name": "stagedDcVoltChanged",
+                        "lineNumber": 253,
+                        "name": "stagedAcVoltChanged",
                         "returnType": "void"
                     },
                     {
                         "access": "public",
                         "index": 16,
-                        "lineNumber": 228,
+                        "lineNumber": 254,
+                        "name": "stagedAcFreqChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 17,
+                        "lineNumber": 255,
+                        "name": "stagedDcVoltChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "index": 18,
+                        "lineNumber": 256,
                         "name": "stagedDcCurrentChanged",
                         "returnType": "void"
                     },
@@ -1426,8 +1574,8 @@
                                 "type": "QString"
                             }
                         ],
-                        "index": 17,
-                        "lineNumber": 229,
+                        "index": 19,
+                        "lineNumber": 257,
                         "name": "systemNotification",
                         "returnType": "void"
                     }
@@ -1441,15 +1589,15 @@
                                 "type": "QSerialPort::SerialPortError"
                             }
                         ],
-                        "index": 18,
-                        "lineNumber": 232,
+                        "index": 20,
+                        "lineNumber": 260,
                         "name": "handleSerialError",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 19,
-                        "lineNumber": 233,
+                        "index": 21,
+                        "lineNumber": 261,
                         "name": "generateSimulatedWave",
                         "returnType": "void"
                     },
@@ -1465,43 +1613,43 @@
                                 "type": "double"
                             }
                         ],
-                        "index": 20,
-                        "lineNumber": 234,
+                        "index": 22,
+                        "lineNumber": 262,
                         "name": "onAttUpdateRequested",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 21,
-                        "lineNumber": 240,
+                        "index": 23,
+                        "lineNumber": 268,
                         "name": "sendPingProbe",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 22,
-                        "lineNumber": 242,
+                        "index": 24,
+                        "lineNumber": 270,
                         "name": "onPingTimeout",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 23,
-                        "lineNumber": 244,
+                        "index": 25,
+                        "lineNumber": 272,
                         "name": "onWaveWatchdog",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 24,
-                        "lineNumber": 246,
+                        "index": 26,
+                        "lineNumber": 274,
                         "name": "onAcPowerTimeout",
                         "returnType": "void"
                     },
                     {
                         "access": "private",
-                        "index": 25,
-                        "lineNumber": 247,
+                        "index": 27,
+                        "lineNumber": 275,
                         "name": "onDcPowerTimeout",
                         "returnType": "void"
                     }

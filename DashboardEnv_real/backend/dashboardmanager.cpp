@@ -167,6 +167,9 @@ DashboardManager::DashboardManager(QObject *parent)
         appendCommandLog("INFO", "Cấu hình: " + QDir::toNativeSeparators(m_configPath));
     });
 
+    // Offset kênh kích nổ (ngưỡng + mức trừ thêm) - xem loadKichNoOffset().
+    loadKichNoOffset();
+
     // Hiệu chuẩn phổ RF (dBFS -> dBm) nhiều tần số, đã lưu từ lần trước.
     loadRfCalibration();
     updateCalibrationState();
@@ -414,10 +417,7 @@ void DashboardManager::resetSystem() {
     // "Đặt lại" = đưa hệ thống về trạng thái an toàn (nút có hộp xác nhận
     // phía QML). Cũng là lệnh reset đỉnh kích nổ bắt được - đúng ý "Khi đặt
     // lại sẽ reset điện áp đọc được" đã xác nhận với người dùng.
-    if (m_kichNoPeakV != 0.0) {
-        m_kichNoPeakV = 0.0;
-        emit kichNoPeakVoltageChanged();
-    }
+    resetKichNoPeak();
     m_acSource->resetHistory();
     m_dcSource->resetHistory();
 
@@ -847,6 +847,49 @@ void DashboardManager::refreshAllPower()
     }
     refreshPower(PWR_DEV_AC);
     refreshPower(PWR_DEV_DC);
+}
+
+void DashboardManager::refreshValues()
+{
+    // F5: xoá đỉnh kích nổ + đọc lại số đo. Đồ thị giữ nguyên.
+    resetKichNoPeak();
+    refreshAllPower();
+}
+
+void DashboardManager::resetKichNoPeak()
+{
+    if (m_kichNoPeakV == 0.0 && m_kichNoPeakX < 0.0)
+        return;
+    m_kichNoPeakV = 0.0;
+    m_kichNoPeakX = -1.0;
+    m_kichNoPeakTime.clear();
+    emit kichNoPeakVoltageChanged();
+}
+
+// 1 mẫu kích nổ (V, âm) từ gói ADC: thêm vào đồ thị realtime và bắt đỉnh
+// phần mềm - đỉnh = giá trị ÂM NHẤT, chỉ cập nhật khi đọc được giá trị âm hơn,
+// giữ tới khi F5 / "Đặt lại" (giống hành vi giữ đỉnh của mạch analog).
+void DashboardManager::addKichNoSample(double v)
+{
+    const QDateTime now = QDateTime::currentDateTime();
+    if (!m_kichNoT0.isValid())
+        m_kichNoT0 = now;
+    const double x = static_cast<double>(m_kichNoT0.msecsTo(now)) / 1000.0;
+
+    m_kichNoV = v;
+    m_kichNoHasData = true;
+    m_kichNoHistory.append(QVariant::fromValue(QPointF(x, v)));
+    while (m_kichNoHistory.size() > KICH_NO_HISTORY_MAX)
+        m_kichNoHistory.removeFirst();
+    emit kichNoVoltageChanged();
+    emit kichNoSampleAdded(x, v);
+
+    if (v < m_kichNoPeakV) {
+        m_kichNoPeakV = v;
+        m_kichNoPeakX = x;
+        m_kichNoPeakTime = now.toString(QStringLiteral("HH:mm:ss"));
+        emit kichNoPeakVoltageChanged();
+    }
 }
 
 void DashboardManager::onAcPowerTimeout() { powerTimeout(true); }
@@ -1281,11 +1324,9 @@ void DashboardManager::parseIncomingData(const QByteArray &data) {
                 qDebug().noquote() << QString("[ADC7928] CH0 raw = %1 (0x%2) | V_ADC = %3 V")          // DEBUG ADC
                                           .arg(adc.raw_code[0]).arg(adc.raw_code[0], 3, 16, QChar('0'))
                                           .arg(codeToVolts, 0, 'f', 4);
-                double candidate = codeToVolts * KICH_NO_SCALE;
-                if (candidate < m_kichNoPeakV) {
-                    m_kichNoPeakV = candidate;
-                    emit kichNoPeakVoltageChanged();
-                }
+                // Offset: < ngưỡng (mặc định -100 V) thì trừ thêm (mặc định
+                // 23 V) - cấu hình trong config.ini, mục [kichNo].
+                addKichNoSample(applyKichNoOffset(codeToVolts * KICH_NO_SCALE));
             }
         }
     }
@@ -1849,6 +1890,50 @@ void DashboardManager::migrateOldSettings()
     const QString from = old.fileName();
     QTimer::singleShot(0, this, [this, from] {
         appendCommandLog("INFO", "Đã chép cấu hình cũ từ " + QDir::toNativeSeparators(from));
+    });
+}
+
+// [kichNo] offsetThresholdV / offsetV trong config.ini. Khoá chưa có -> ghi
+// giá trị mặc định vào file (để người dùng thấy và sửa tay). Giá trị không
+// đọc được -> dùng mặc định + cảnh báo trong Terminal, KHÔNG ghi đè file.
+// Sửa file khi app đang chạy: cần mở lại app mới có hiệu lực.
+void DashboardManager::loadKichNoOffset()
+{
+    struct Item { const char *key; double def; double *dst; };
+    const Item items[] = {
+        { "kichNo/offsetThresholdV", KICH_NO_OFFSET_THRESHOLD_DEFAULT, &m_kichNoOffsetThreshold },
+        { "kichNo/offsetV",          KICH_NO_OFFSET_DEFAULT,           &m_kichNoOffset },
+    };
+    QStringList bad;
+    bool wrote = false;
+    for (const Item &it : items) {
+        const QString key = QString::fromLatin1(it.key);
+        if (!m_settings.contains(key)) {
+            m_settings.setValue(key, it.def);
+            *it.dst = it.def;
+            wrote = true;
+            continue;
+        }
+        bool ok = false;
+        const double v = m_settings.value(key).toString().trimmed().toDouble(&ok);
+        if (ok && std::isfinite(v)) {
+            *it.dst = v;
+        } else {
+            *it.dst = it.def;
+            bad << key;
+        }
+    }
+    if (wrote)
+        m_settings.sync();
+
+    const double thr = m_kichNoOffsetThreshold;
+    const double off = m_kichNoOffset;
+    QTimer::singleShot(0, this, [this, thr, off, bad] {
+        appendCommandLog("INFO", QString("Kích nổ: < %1 V thì trừ thêm %2 V (config.ini [kichNo])")
+                                     .arg(thr, 0, 'g', 6).arg(off, 0, 'g', 6));
+        if (!bad.isEmpty())
+            emit systemNotification("Warning", QString("config.ini: giá trị %1 không hợp lệ - dùng mặc định.")
+                                                   .arg(bad.join(", ")));
     });
 }
 

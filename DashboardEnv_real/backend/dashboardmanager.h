@@ -68,6 +68,17 @@ class DashboardManager : public QObject {
     // msgid 40 và resetSystem(). Thay cho việc Detect.qml tự tính lại mỗi lần
     // (không có bộ nhớ, không phản ánh đúng hành vi peak-detect vật lý).
     Q_PROPERTY(double kichNoPeakVoltage READ kichNoPeakVoltage NOTIFY kichNoPeakVoltageChanged FINAL)
+    // Đỉnh đang giữ: có/không, toạ độ X (giây, cùng trục với đồ thị) và giờ.
+    Q_PROPERTY(bool kichNoHasPeak READ kichNoHasPeak NOTIFY kichNoPeakVoltageChanged FINAL)
+    Q_PROPERTY(double kichNoPeakX READ kichNoPeakX NOTIFY kichNoPeakVoltageChanged FINAL)
+    Q_PROPERTY(QString kichNoPeakTime READ kichNoPeakTime NOTIFY kichNoPeakVoltageChanged FINAL)
+    // Đồ thị kích nổ realtime: giá trị tức thời của gói ADC gần nhất. Mỗi gói
+    // ADC (msgid 40) -> 1 điểm, QML vẽ thêm từng điểm qua kichNoSampleAdded
+    // (không phát lại cả danh sách). X = giây kể từ mẫu đầu tiên; kichNoT0Ms
+    // = mốc thời gian (ms epoch) của X = 0, để QML đổi X ra giờ hh:mm:ss.
+    Q_PROPERTY(double kichNoVoltage READ kichNoVoltage NOTIFY kichNoVoltageChanged FINAL)
+    Q_PROPERTY(bool kichNoHasData READ kichNoHasData NOTIFY kichNoVoltageChanged FINAL)
+    Q_PROPERTY(double kichNoT0Ms READ kichNoT0Ms NOTIFY kichNoVoltageChanged FINAL)
 
     // Giới hạn thật của nguồn AC/DC - lấy đúng từ board_config.h phía firmware
     // (AC_UVP_VOLTAGE/AC_OVP_LIMIT/DC_MAX_VOLTAGE/DC_MAX_CURRENT), KHÔNG bịa
@@ -124,6 +135,12 @@ public:
     QVariantMap boardDiag() const {return m_boardDiag;}
     bool scanning() const {return m_scanning;}
     double kichNoPeakVoltage() const {return m_kichNoPeakV;}
+    bool   kichNoHasPeak() const {return m_kichNoPeakX >= 0.0;}
+    double kichNoPeakX() const {return m_kichNoPeakX;}
+    QString kichNoPeakTime() const {return m_kichNoPeakTime;}
+    double kichNoVoltage() const {return m_kichNoV;}
+    bool   kichNoHasData() const {return m_kichNoHasData;}
+    double kichNoT0Ms() const {return m_kichNoT0.isValid() ? static_cast<double>(m_kichNoT0.toMSecsSinceEpoch()) : 0.0;}
 
     double stagedAcVolt()    const {return m_stagedAcVolt;}
     double stagedAcFreq()    const {return m_stagedAcFreq;}
@@ -171,6 +188,15 @@ public:
     // gì trên nguồn.
     Q_INVOKABLE void refreshPower(int dev);
     Q_INVOKABLE void refreshAllPower();
+
+    // Phím F5: xoá đỉnh kích nổ đang giữ + đọc lại cả 2 nguồn. KHÔNG xoá
+    // đồ thị (nguồn và kích nổ), không gửi lệnh đặt nào xuống thiết bị.
+    Q_INVOKABLE void refreshValues();
+    // Xoá đỉnh kích nổ (chỉ phía app - mạch peak-detect trên board tự giữ
+    // đỉnh bằng tụ, gói ADC kế tiếp có thể cho lại đúng giá trị đó).
+    Q_INVOKABLE void resetKichNoPeak();
+    // Lịch sử điểm kích nổ (QPointF x=giây, y=V) - QML nạp 1 lần khi tạo.
+    Q_INVOKABLE QVariantList kichNoHistory() const {return m_kichNoHistory;}
 
     // Lưu/nạp trạng thái giao diện thuần (theme, kích thước cửa sổ, ô công
     // suất chuẩn RF...) vào cùng file config.ini, nhóm [ui].
@@ -222,6 +248,8 @@ signals:
     void boardDiagChanged();
     void scanningChanged();
     void kichNoPeakVoltageChanged();
+    void kichNoVoltageChanged();
+    void kichNoSampleAdded(double x, double v);
     void stagedAcVoltChanged();
     void stagedAcFreqChanged();
     void stagedDcVoltChanged();
@@ -388,6 +416,14 @@ private:
 
     // Kích nổ - bắt đỉnh phần mềm (xem parseIncomingData() msgid 40).
     double m_kichNoPeakV;
+    double m_kichNoPeakX = -1.0;        // < 0: chưa có đỉnh
+    QString m_kichNoPeakTime;
+    double m_kichNoV = 0.0;
+    bool   m_kichNoHasData = false;
+    QDateTime m_kichNoT0;
+    QVariantList m_kichNoHistory;
+    static constexpr int KICH_NO_HISTORY_MAX = 600;
+    void addKichNoSample(double v);
 
     // Staged Power UI values - xem comment Q_PROPERTY phía trên. NaN = "--".
     double m_stagedAcVolt;
@@ -458,10 +494,22 @@ private:
     static constexpr double ADC7928_FULL_SCALE = ADC7928_VREF_VOLTS * 2.0; // RANGE 0..2*VREF
     static constexpr double KICH_NO_SCALE = -45;   // he so kenh kich no
 
+    // Offset kênh kích nổ (config.ini, mục [kichNo]): điện áp < ngưỡng thì
+    // trừ thêm offsetV. Vd ngưỡng -100, offset 23: -160 V -> -183 V; -90 V
+    // giữ nguyên. Nạp lúc mở app (loadKichNoOffset), thiếu khoá thì ghi mặc
+    // định vào file để sửa tay.
+    static constexpr double KICH_NO_OFFSET_THRESHOLD_DEFAULT = -100.0;
+    static constexpr double KICH_NO_OFFSET_DEFAULT = 23.0;
+    double m_kichNoOffsetThreshold = KICH_NO_OFFSET_THRESHOLD_DEFAULT;
+    double m_kichNoOffset = KICH_NO_OFFSET_DEFAULT;
+    void loadKichNoOffset();
+    double applyKichNoOffset(double v) const
+    { return v < m_kichNoOffsetThreshold ? v - m_kichNoOffset : v; }
+
     // config.ini - xem resolveConfigPath(). m_configPath PHẢI khai báo trước
     // m_settings (thứ tự khởi tạo thành viên).
     QString   m_configPath;
     QSettings m_settings;
 };
 
-#endif // DASHBOARDMANAGER_H
+#endif // DASHBOARDMANAGER_H

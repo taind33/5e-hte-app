@@ -48,7 +48,7 @@
                         {
                             "codegenResult": 0,
                             "column": 33,
-                            "durationMicroseconds": 9000,
+                            "durationMicroseconds": 4000,
                             "functionName": "color",
                             "line": 59,
                             "message": ""
@@ -112,7 +112,7 @@
                         {
                             "codegenResult": 2,
                             "column": 23,
-                            "durationMicroseconds": 6000,
+                            "durationMicroseconds": 0,
                             "functionName": "text",
                             "line": 90,
                             "message": "Cannot load property rfStatusValid from EnvelopeChartPanel::rf with type QVariant."
@@ -456,7 +456,7 @@
                         {
                             "codegenResult": 2,
                             "column": 36,
-                            "durationMicroseconds": 5000,
+                            "durationMicroseconds": 2000,
                             "functionName": "onPositionChanged",
                             "line": 218,
                             "message": "Cannot load property spectrumUnit from EnvelopeChartPanel::rf with type QVariant."
@@ -952,7 +952,7 @@
                         {
                             "codegenResult": 2,
                             "column": 28,
-                            "durationMicroseconds": 16000,
+                            "durationMicroseconds": 0,
                             "functionName": "color",
                             "line": 424,
                             "message": "Cannot load property active from (component in D:/taind33/Qt/DashboardEnv_fix_translation_validator_settings/DashboardEnv_real/qml/views/EnvelopeChartPanel.qml)::modelData with type QVariant."

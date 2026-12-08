@@ -39,6 +39,12 @@ BoxWrap {
     property string refreshTip: qsTr("Làm mới (F5: làm mới tất cả)")
     signal refreshRequested()
 
+    // Ô số phụ trên header (vd. tần số AC cạnh điện áp AC): chỉ hiển thị
+    // giá trị, không vẽ đồ thị, không Max/Min.
+    property bool   showExtra: false
+    property string extraText: "--"
+    property string extraTip: ""
+
     readonly property bool hasData: powerSource ? powerSource.hasData : dataSource.length > 0
     readonly property bool pending: powerSource ? powerSource.pending : false
     readonly property string linkState: powerSource ? powerSource.linkState : "none"
@@ -107,6 +113,34 @@ BoxWrap {
                 font.pixelSize: 15
                 font.bold: true
                 color: AppTheme.textDark
+            }
+
+            Rectangle {
+                id: extraSegment
+                visible: root.showExtra
+                color: AppTheme.textDark
+                radius: 4
+                implicitWidth: Math.max(48, extraLabel.implicitWidth + 12)
+                implicitHeight: 25
+                opacity: root.linkBad || root.linkState === "offline" ? 0.55 : 0.85
+
+                Text {
+                    id: extraLabel
+                    anchors.centerIn: parent
+                    text: root.extraText
+                    color: AppTheme.textLight
+                    font.family: "Seven Segment"
+                    font.pointSize: 12
+                }
+                MouseArea {
+                    id: extraArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.NoButton
+                }
+                ToolTip.visible: extraArea.containsMouse && root.extraTip.length > 0
+                ToolTip.delay: 400
+                ToolTip.text: root.extraTip
             }
 
             Rectangle {

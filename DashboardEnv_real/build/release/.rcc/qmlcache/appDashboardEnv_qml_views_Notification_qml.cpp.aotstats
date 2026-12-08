@@ -56,7 +56,7 @@
                         {
                             "codegenResult": 0,
                             "column": 35,
-                            "durationMicroseconds": 10000,
+                            "durationMicroseconds": 8000,
                             "functionName": "color",
                             "line": 70,
                             "message": ""
@@ -64,7 +64,7 @@
                         {
                             "codegenResult": 0,
                             "column": 26,
-                            "durationMicroseconds": 14000,
+                            "durationMicroseconds": 0,
                             "functionName": "visible",
                             "line": 76,
                             "message": ""
@@ -216,7 +216,7 @@
                         {
                             "codegenResult": 2,
                             "column": 32,
-                            "durationMicroseconds": 0,
+                            "durationMicroseconds": 1000,
                             "functionName": "color",
                             "line": 143,
                             "message": "Cannot access value for name msgType"

@@ -8,7 +8,7 @@
                         {
                             "codegenResult": 2,
                             "column": 45,
-                            "durationMicroseconds": 19000,
+                            "durationMicroseconds": 0,
                             "functionName": "delayOptions",
                             "line": 11,
                             "message": "Cannot generate efficient code for storing an array in a non-sequence type"
@@ -40,7 +40,7 @@
                         {
                             "codegenResult": 0,
                             "column": 92,
-                            "durationMicroseconds": 12000,
+                            "durationMicroseconds": 7000,
                             "functionName": "color",
                             "line": 38,
                             "message": ""

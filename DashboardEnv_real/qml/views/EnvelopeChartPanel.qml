@@ -316,14 +316,14 @@ BoxWrap {
                 font.bold:      true
                 color:          AppTheme.textDark
                 text: panel.rf.waveData.length > 0
-                      ? qsTr("Tổng: %1 %2").arg(panel.rf.totalLevel.toFixed(1)).arg(panel.rf.spectrumUnit)
+                      ? qsTr("Tổng: %1 %2").arg(panel.rf.totalLevel.toFixed(2)).arg(panel.rf.spectrumUnit)
                       : qsTr("Tổng: --")
             }
             Text {
                 font.pixelSize: 11
                 color:          AppTheme.textMuted
                 text: panel.rf.waveData.length > 0
-                      ? qsTr("Đỉnh: %1 %2 @ %3").arg(panel.rf.peakLevel.toFixed(1)).arg(panel.rf.spectrumUnit).arg(panel.fmtX(panel.rf.peakX))
+                      ? qsTr("Đỉnh: %1 %2 @ %3").arg(panel.rf.peakLevel.toFixed(2)).arg(panel.rf.spectrumUnit).arg(panel.fmtX(panel.rf.peakX))
                       : qsTr("Đỉnh: --")
             }
 
